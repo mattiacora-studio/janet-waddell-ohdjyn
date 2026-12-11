@@ -197,7 +197,7 @@
   (function () {
     var bar = document.querySelector('[data-mbar]'); if (!bar || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('is-on'); return; }
     var seen = new Set();
-    var targets = [].slice.call(document.querySelectorAll('main .btn, [data-hero]'));
+    var targets = [].slice.call(document.querySelectorAll('main .btn, [data-hero], #enquire'));
     var update = function () { bar.classList.toggle('is-on', seen.size === 0 && window.scrollY > 120); };
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); update(); });
     targets.forEach(function (t) { io.observe(t); });

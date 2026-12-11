@@ -640,3 +640,21 @@ p { margin: 0 0 var(--s4); }
   body { padding-bottom: 0; }
   .footer { padding-bottom: calc(var(--mbar-h) + var(--s6) + env(safe-area-inset-bottom)); }
 }
+/* r7: Visit route fits one screen; small fixes */
+@media (min-width: 861px) {
+  .route__head { margin-bottom: var(--s7); }
+  .route__grid { grid-template-columns: 4fr 8fr; gap: var(--s7); }
+  .route__stage { grid-template-columns: 7fr 5fr; grid-template-areas: "plan shot" "note shot" "ctrl ctrl"; align-items: start; column-gap: var(--s5); row-gap: var(--s3); }
+  .route__stage .plan { grid-area: plan; }
+  .route__stage > .plan-note { grid-area: note; }
+  .route__stage .shot { grid-area: shot; aspect-ratio: 4 / 5; }
+  .route__stage .route__ctrl { grid-area: ctrl; }
+  .rstep button { padding: var(--s4) 0; }
+}
+.hy { font-family: var(--sans); }
+.item { border-bottom: 0; }
+.door b { font: 500 var(--fs-3)/1.4 var(--sans); }
+.footer ul a { display: inline-block; padding: 0.6rem 0; }
+.footer ul li { margin: 0; }
+@media (max-width: 380px) { .hero__img { aspect-ratio: 16 / 9; } .hero__h1 { font-size: 1.75rem; } }
+#write { scroll-margin-top: calc(var(--header-h) + var(--s5)); }
