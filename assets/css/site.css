@@ -127,17 +127,18 @@ p { margin: 0 0 var(--s4); }
 .split__head .display { margin-bottom: var(--s5); }
 
 /* 6 Loader: "the cut" -------------------------------------------------- */
-.intro { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--bone); cursor: pointer; clip-path: inset(0 0 0 0); transition: clip-path 700ms var(--ease-in-out); }
+.intro { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: var(--bone); cursor: pointer; transition: opacity 1100ms cubic-bezier(.4,0,.2,1), visibility 0s linear 1100ms; }
 .intro__inner { position: relative; width: min(11rem, 40vw); aspect-ratio: 1; }
-.intro__line { position: absolute; left: -45%; right: -45%; top: 50%; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: left center; transition: transform 500ms var(--ease-in-out), opacity 400ms ease 200ms; }
-.intro__logo { position: absolute; inset: 0; clip-path: inset(50% 0 50% 0); transition: clip-path 600ms var(--ease-out); }
+.intro__line { position: absolute; left: -45%; right: -45%; top: 50%; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: center; transition: transform 1100ms cubic-bezier(.65,0,.35,1), opacity 700ms ease 500ms; }
+.intro__logo { position: absolute; inset: 0; clip-path: inset(50% 0 50% 0); opacity: .2; transition: clip-path 1200ms cubic-bezier(.22,1,.36,1), opacity 1200ms ease; }
 .intro__logo img { width: 100%; height: 100%; }
-.intro__name { position: absolute; left: 50%; top: calc(100% + var(--s5)); transform: translate(-50%, 6px); opacity: 0; white-space: nowrap; font: 500 var(--fs-1)/1 var(--sans); letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); transition: opacity 700ms ease, transform 900ms var(--ease-out); }
+.intro__name { position: absolute; left: 50%; top: calc(100% + var(--s5)); transform: translate(-50%, 6px); opacity: 0; white-space: nowrap; font: 500 var(--fs-1)/1 var(--sans); letter-spacing: 0.32em; text-transform: uppercase; color: var(--muted); transition: opacity 1200ms ease 450ms, transform 1400ms cubic-bezier(.22,1,.36,1) 450ms; }
 .intro.is-cut .intro__line { transform: scaleX(1); }
-.intro.is-open .intro__logo { clip-path: inset(0 0 0 0); }
+.intro.is-open .intro__logo { clip-path: inset(0 0 0 0); opacity: 1; }
 .intro.is-open .intro__line { opacity: 0; }
 .intro.is-cut .intro__name { opacity: 1; transform: translate(-50%, 0); }
-.intro.is-gone { clip-path: inset(50% 0 50% 0); pointer-events: none; }
+.intro.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }
+.intro.is-gone .intro__inner { transform: translateY(-8px); transition: transform 1100ms cubic-bezier(.4,0,.2,1); }
 .intro__skip { position: absolute; right: var(--gutter); bottom: var(--s6); background: none; border: 0; font: 500 var(--fs-1)/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); padding: var(--s3); cursor: pointer; }
 .no-intro .intro { display: none; }
 

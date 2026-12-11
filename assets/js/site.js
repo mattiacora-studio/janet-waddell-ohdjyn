@@ -16,16 +16,16 @@
       var finish = function () {
         timers.forEach(clearTimeout);
         intro.classList.add('is-cut', 'is-open', 'is-gone');
-        setTimeout(function () { intro.remove(); }, reduce ? 450 : 760);
+        setTimeout(function () { intro.remove(); }, reduce ? 450 : 1150);
       };
       var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
       if (reduce) {
         intro.classList.add('is-cut', 'is-open');
         at(900, finish);
       } else {
-        at(80, function () { intro.classList.add('is-cut'); });           /* the line draws: 500ms */
-        at(560, function () { intro.classList.add('is-open'); });         /* the monogram opens: 600ms */
-        at(1500, finish);                                                 /* hold ~350ms, then the panel closes onto the line: 700ms */
+        at(250, function () { intro.classList.add('is-cut'); });          /* the line draws slowly: 1100ms; the name fades in */
+        at(1150, function () { intro.classList.add('is-open'); });        /* the monogram opens from the line: 1200ms */
+        at(3000, finish);                                                 /* a calm hold, then the panel dissolves: 1100ms */
       }
       intro.addEventListener('click', finish);
       document.addEventListener('keydown', function onKey() { finish(); document.removeEventListener('keydown', onKey); });
