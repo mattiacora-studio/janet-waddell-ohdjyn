@@ -658,3 +658,4 @@ p { margin: 0 0 var(--s4); }
 .footer ul li { margin: 0; }
 @media (max-width: 380px) { .hero__img { aspect-ratio: 16 / 9; } .hero__h1 { font-size: 1.75rem; } }
 #write { scroll-margin-top: calc(var(--header-h) + var(--s5)); }
+.plan__fix { fill: none; stroke: var(--on-night-muted); stroke-width: 1.5; }
