@@ -16,16 +16,16 @@
       var finish = function () {
         timers.forEach(clearTimeout);
         intro.classList.add('is-cut', 'is-open', 'is-gone');
-        setTimeout(function () { intro.remove(); }, reduce ? 450 : 1150);
+        setTimeout(function () { intro.remove(); }, reduce ? 450 : 950);
       };
       var at = function (ms, fn) { timers.push(setTimeout(fn, ms)); };
       if (reduce) {
         intro.classList.add('is-cut', 'is-open');
         at(900, finish);
       } else {
-        at(250, function () { intro.classList.add('is-cut'); });          /* the line draws slowly: 1100ms; the name fades in */
-        at(1150, function () { intro.classList.add('is-open'); });        /* the monogram opens from the line: 1200ms */
-        at(3000, finish);                                                 /* a calm hold, then the panel dissolves: 1100ms */
+        at(150, function () { intro.classList.add('is-cut'); });          /* the line draws slowly: 1100ms; the name fades in */
+        at(850, function () { intro.classList.add('is-open'); });        /* the monogram opens from the line: 1200ms */
+        at(2100, finish);                                                 /* a calm hold, then the panel dissolves: 1100ms */
       }
       intro.addEventListener('click', finish);
       document.addEventListener('keydown', function onKey() { finish(); document.removeEventListener('keydown', onKey); });
@@ -192,4 +192,15 @@
   }
 
   var y = document.querySelectorAll('[data-year]'); y.forEach(function (e) { e.textContent = new Date().getFullYear(); });
+
+  /* One sticky phone action: Book, shown only when no Book button is on screen */
+  (function () {
+    var bar = document.querySelector('[data-mbar]'); if (!bar || !('IntersectionObserver' in window)) { if (bar) bar.classList.add('is-on'); return; }
+    var seen = new Set();
+    var targets = [].slice.call(document.querySelectorAll('main .btn, [data-hero]'));
+    var update = function () { bar.classList.toggle('is-on', seen.size === 0 && window.scrollY > 120); };
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }); update(); });
+    targets.forEach(function (t) { io.observe(t); });
+    window.addEventListener('scroll', update, { passive: true }); update();
+  })();
 })();
