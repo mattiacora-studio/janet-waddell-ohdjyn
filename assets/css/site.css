@@ -661,3 +661,4 @@ p { margin: 0 0 var(--s4); }
 .plan__fix { fill: none; stroke: var(--on-night-muted); stroke-width: 1.5; }
 .plan__front { stroke: var(--brass); stroke-width: 4; stroke-linecap: round; }
 .phead__aside .hero__proof { margin: var(--s4) 0 0; font-size: var(--fs-2); }
+@media (max-width: 860px) { .rcard .plan .plan__big { font-size: 20px; } }
